@@ -1,86 +1,3 @@
-
-# Breadth-First Search
-def bfs(grafo, vertice):    
-    visitados = []
-    fila = []
-    
-    if len(grafo) == 0:
-        return "Grafo vazio! Não foi possível realizar busca."
-
-    # PASSO 1
-    fila.append(vertice)
-
-    # PASSO 3
-    while len(fila) > 0:
-        print(f"visitados: {visitados}\nfila: {fila}")
-
-        # PASSO 3.B
-        visitados.append(fila[0])
-
-        # PASSO 3.C
-        for vizinho in grafo[fila[0]]:
-            # PASSO 3.D.II
-            if vizinho not in visitados and vizinho not in fila:
-                # PASSO 3.D.III
-                fila.append(vizinho)
-
-        removido = fila.pop(0)
-        # print(f"removido: {removido}")
-
-    # PASSO 4
-    return visitados
-
-
-# BFS Menor Caminho
-def menor_caminho(grafo, origem, destino):    
-    
-    if len(grafo) == 0:
-        return None
-    
-    fila = []
-    fila.append(
-        {
-            'vertice': origem,
-            'caminho': [origem]
-        }
-    )
-
-    visitados = []
-
-    # PASSO 3
-    while len(fila) > 0:
-        removido = fila.pop(0)
-        vertice_atual = removido['vertice']
-        caminho_atual = removido['caminho']
-        
-        
-        # PASSO 3.b
-        if vertice_atual == destino:
-            return caminho_atual
-
-        # PASSO 3.c
-        if vertice_atual not in visitados:
-            visitados.append(vertice_atual)
-
-        # PASSO 3.d
-        vizinhos = grafo[vertice_atual]
-
-        # PASSO 3.e
-        na_fila = [item['vertice'] for item in fila] # pega todos os vértices que estão na fila
-        for vizinho in vizinhos:
-
-            if vizinho not in visitados and vizinho not in na_fila:
-                fila.append(
-                    {
-                        'vertice': vizinho,
-                        'caminho': caminho_atual + [vizinho] 
-                    }
-                )
-
-    # PASSO 4
-    return None
-
-
 # CRIAR GRAFO
 def criar_grafo():
     grafo = {}
@@ -280,19 +197,6 @@ def adjacencia():
                 else:
                     print("Percurso impossível.")
 
-            case "10":
-                vertice = input("Digite o vértice que deseja iniciar: ")
-                print(bfs(grafo, vertice))
-            
-            case "11":
-                origem = input("Origem: ")
-                destino = input("Destino: ")
-
-                caminho = menor_caminho(grafo, origem, destino)
-                if caminho:
-                    print(f"Menor caminho: {caminho}")
-                else:
-                    print(f"Não foi possível realizar a busca entre 2 caminhos.")
 
             case "0":
                 print("Encerrando....")

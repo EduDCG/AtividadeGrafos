@@ -1,10 +1,10 @@
-from atividades import atv1, atv2, atv3
+from atividades import atv1, atv2, atv3, atv4
 
 def main():
     op = ""
     
     while op != "0":
-        print("1- Lista de adjacência (CONTÉM ATIVIDADE DE BFS)\n2- Matriz\n3- Lista de arestas\n0- Fechar")
+        print("1- Lista de adjacência\n2- Matriz de adjacência\n3- Lista de arestas\n4- Atividades de buscas\n0- Fechar")
         print("Selecione a atividade:")
         op = input()
         
@@ -16,6 +16,9 @@ def main():
             
         elif op == "3":
             atv3.arestas()
+            
+        elif op == "4":
+            atv4.buscas()
             
         elif op == "0":
             print("Fechando...")
