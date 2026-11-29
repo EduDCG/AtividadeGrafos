@@ -278,7 +278,7 @@ def buscas():
 
             case "4":
                 vertice = input("Vértice para remover: ")
-                remover_vertice(grafo, vertice, nao_direcionado)
+                remover_vertice(grafo, vertice)
 
             case "5":
                 origem = input("Origem: ")

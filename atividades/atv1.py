@@ -86,20 +86,25 @@ def existe_aresta(grafo, origem, destino):
 
 
 # GRAU DOS VÉRTICES
-def grau_vertices(grafo):
+def grau_vertices(grafo, nao_direcionado=False):
     graus = {}
 
     for vertice in grafo:
-        entrada = 0
-        saida = len(grafo[vertice])
+        
+        if nao_direcionado:
+            total = len(grafo[vertice])
+            graus[vertice] = total
+    
+        else:    
+            entrada = 0
+            saida = len(grafo[vertice])
 
-        for outro in grafo:
-            if vertice in grafo[outro]:
-                entrada += 1
+            for outro in grafo:
+                if vertice in grafo[outro]:
+                    entrada += 1
 
-        total = entrada + saida
-
-        graus[vertice] = (entrada, saida, total)
+            total = entrada + saida
+            graus[vertice] = (entrada, saida, total)
 
     return graus
 
@@ -140,8 +145,6 @@ def adjacencia():
         print("7 - Grau dos vertices")
         print("8 - Listar vizinhos")
         print("9 - Verificar percurso")
-        print("10 - Breadth Search")
-        print("11 - Menor caminho entre 2 vértices")
         print("0 - Adeus")
         print("==========================")
 
@@ -163,18 +166,12 @@ def adjacencia():
 
             case "4":
                 vertice = input("Vértice para remover: ")
-                remover_vertice(grafo, vertice, nao_direcionado)
+                remover_vertice(grafo, vertice)
 
             case "5":
                 origem = input("Origem: ")
                 destino = input("Destino: ")
                 remover_aresta(grafo, origem, destino, nao_direcionado)
-
-            case "7":
-                graus = grau_vertices(grafo)
-
-                for vertice in graus:
-                    print(vertice, ":", graus[vertice])
 
             case "6":
                 origem = input("Origem: ")
@@ -184,6 +181,12 @@ def adjacencia():
                     print("Tem sim")
                 else:
                     print("Não tem viu")
+            
+            case "7":
+                graus = grau_vertices(grafo, nao_direcionado)
+
+                for vertice in graus:
+                    print(vertice, ":", graus[vertice])
 
             case "8":
                 vertice = input("Digite o vértice: ")
