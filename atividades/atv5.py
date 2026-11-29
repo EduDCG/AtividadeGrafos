@@ -39,22 +39,18 @@ def exibir_grafo(grafo):
 # REMOVER ARESTA
 def remover_aresta(grafo, origem, destino, nao_direcionado=False):
     if origem in grafo:
-        if destino in grafo[origem]:
-            grafo[origem].remove(destino)
+        grafo[origem] = [(v, p) for v, p in grafo[origem] if v != destino]
 
     if nao_direcionado == True:
         if destino in grafo:
-            if origem in grafo[destino]:
-                grafo[destino].remove(origem)
+            grafo[destino] = [(v, p) for v, p in grafo[destino] if v != origem]
 
 
 # REMOVER VÉRTICE
 def remover_vertice(grafo, vertice):
     if vertice in grafo:
-
         for outro in grafo:
-            if vertice in grafo[outro]:
-                grafo[outro].remove(vertice)
+            grafo[outro] = [(v, p) for v, p in grafo[outro] if v != vertice]
 
         del grafo[vertice]
 
